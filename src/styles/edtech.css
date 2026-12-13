@@ -1,0 +1,578 @@
+/* StudyHub EdTech Platform Enhancements (Additive Only — Preserves All Base Styles) */
+
+/* Smooth scrolling & reduced motion support */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Learning Workspace Sub-bar below existing header */
+.edtech-subbar {
+  background: color-mix(in srgb, var(--surface) 88%, var(--hero-bg));
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 42;
+}
+
+.edtech-subbar-inner {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.edtech-subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.edtech-subnav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: visible;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.edtech-subnav-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+.edtech-subnav-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.edtech-subbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.edtech-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism surface for new components */
+.edtech-glass {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Subtle ambient background wrapper for new sections */
+.edtech-ambient-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.edtech-ambient-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.edtech-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  opacity: 0.16;
+  pointer-events: none;
+  animation: edtechFloatOrb 12s ease-in-out infinite alternate;
+}
+
+.edtech-orb-1 {
+  width: 240px;
+  height: 240px;
+  background: var(--accent);
+  top: -60px;
+  right: -40px;
+}
+
+.edtech-orb-2 {
+  width: 200px;
+  height: 200px;
+  background: #d97706;
+  bottom: -60px;
+  left: -40px;
+  animation-delay: -5s;
+}
+
+@keyframes edtechFloatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-18px, 14px) scale(1.08);
+  }
+}
+
+/* Animated gradient banner for gamification / milestones */
+.edtech-gradient-banner {
+  background: linear-gradient(120deg, var(--heading), var(--accent), #1e4e5f);
+  background-size: 200% 200%;
+  animation: edtechGradientShift 10s ease infinite;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 22px 24px;
+}
+
+.edtech-gradient-banner h2,
+.edtech-gradient-banner h3,
+.edtech-gradient-banner p {
+  color: #ffffff;
+}
+
+@keyframes edtechGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Interactive Card / 3D Tilt & Border Glow */
+.edtech-interactive-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.edtech-interactive-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px -10px rgba(22, 38, 59, 0.18);
+}
+
+body.dark-theme .edtech-interactive-card:hover {
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Button ripple & magnetic micro-interaction */
+.edtech-btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.edtech-ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: edtechRipple 550ms linear;
+  background-color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+@keyframes edtechRipple {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Progress bars */
+.edtech-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--hero-bg);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.edtech-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #3f968d);
+  border-radius: 9999px;
+  transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Streak fire pulse */
+.edtech-streak-flame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: edtechFlamePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes edtechFlamePulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(3deg);
+  }
+}
+
+/* Grids for Dashboard / EdTech sections */
+.edtech-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edtech-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.edtech-course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Filter chips & segmented tabs */
+.edtech-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.edtech-filter-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.edtech-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.edtech-filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Search suggestions dropdown */
+.edtech-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+}
+
+.edtech-search-wrap input {
+  width: 100%;
+  max-width: 100%;
+}
+
+.edtech-suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 12px 26px -8px rgba(22, 38, 59, 0.2);
+  z-index: 30;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.edtech-suggestion-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.edtech-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.edtech-suggestion-item:hover {
+  background: var(--hero-bg);
+}
+
+/* Toast notifications (positioned above bottom-right AI FAB) */
+.edtech-toast-stack {
+  position: fixed;
+  bottom: 78px;
+  right: 20px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(340px, calc(100vw - 28px));
+}
+
+.edtech-toast {
+  background: var(--heading);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Skeleton shimmer */
+.edtech-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--hero-bg) 25%,
+    var(--surface) 50%,
+    var(--hero-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: edtechShimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes edtechShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Modal & Drawer overlays */
+.edtech-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.edtech-modal-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+}
+
+/* Floating AI Assistant trigger (fixed bottom-right corner) */
+.edtech-ai-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: auto;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  max-width: calc(100vw - 28px);
+  box-shadow: 0 10px 24px rgba(22, 38, 59, 0.25);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.edtech-ai-fab:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 12px 26px rgba(22, 38, 59, 0.32);
+}
+
+/* Certificate styling */
+.edtech-certificate {
+  border: 4px double var(--heading);
+  padding: 28px;
+  background: var(--page-bg);
+  text-align: center;
+  border-radius: 6px;
+}
+
+/* PDF Notes Viewer styling */
+.edtech-pdf-sheet {
+  background: var(--page-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Study calendar heatmap cells */
+.edtech-heatmap-cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Notification Bell dropdown */
+.edtech-notif-wrap {
+  position: relative;
+  margin-right: 4px;
+}
+
+.edtech-notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #a6412e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edtech-notif-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  width: min(340px, calc(100vw - 24px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(22, 38, 59, 0.24);
+  z-index: 50;
+  padding: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .edtech-course-layout {
+    grid-template-columns: 1fr;
+  }
+  .edtech-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .edtech-grid-2,
+  .edtech-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .edtech-subbar-inner {
+    position: relative;
+    padding: 8px 14px;
+  }
+  .edtech-notif-wrap {
+    position: static;
+  }
+  .edtech-notif-popover {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+  .edtech-ai-fab {
+    bottom: 14px;
+    right: 14px;
+    left: auto;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  .edtech-toast-stack {
+    bottom: 68px;
+    right: 14px;
+  }
+}

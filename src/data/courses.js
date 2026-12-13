@@ -1,0 +1,58 @@
+export const COURSES = [
+  {
+    code: 'CS 201',
+    title: 'Data Structures & Algorithms',
+    description: 'Learn arrays, linked lists, trees and graphs with weekly exercises.',
+    duration: '6 weeks',
+    featured: true,
+    youtubeId: '8hly31xKli0',
+    lessonDescription: 'An introduction to data structures and algorithms.',
+  },
+  {
+    code: 'CS 105',
+    title: 'Web Development Basics',
+    description: 'Learn HTML, CSS and JavaScript to build your first web page.',
+    duration: '4 weeks',
+    featured: false,
+    youtubeId: 'kUMe1FH4CHE',
+    lessonDescription: 'Learn HTML and the foundations of web development.',
+  },
+  {
+    code: 'DES 110',
+    title: 'Interface Design Basics',
+    description: 'Learn layout, typography and colour by redesigning a real product.',
+    duration: '4 weeks',
+    featured: true,
+    youtubeId: 'c9Wg6Cb_YlU',
+    lessonDescription: 'Learn the basics of interface and web design.',
+  },
+  {
+    code: 'BUS 140',
+    title: 'Product Strategy Basics',
+    description: 'Learn positioning and pricing through real startup case studies.',
+    duration: '5 weeks',
+    featured: true,
+    youtubeId: 'T6M7jJ8q4A0',
+    lessonDescription: 'An introductory lesson about product strategy.',
+  },
+  {
+    code: 'DAT 150',
+    title: 'Python for Data Analysis',
+    description: 'Clean, explore and chart real datasets using pandas.',
+    duration: '6 weeks',
+    featured: false,
+    youtubeId: 'rfscVS0vtbw',
+    lessonDescription: 'A beginner-friendly Python programming lesson.',
+  },
+  {
+    code: 'BUS 101',
+    title: 'Fundamentals of Marketing',
+    description: 'Learn positioning and channel strategy for a small-budget product.',
+    duration: '4 weeks',
+    featured: false,
+    youtubeId: 'Mco8vBAwOmA',
+    lessonDescription: 'An introduction to marketing fundamentals.',
+  },
+];
+
+export const FEATURED_COURSES = COURSES.filter((course) => course.featured);

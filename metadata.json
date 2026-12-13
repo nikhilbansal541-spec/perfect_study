@@ -1,0 +1,6 @@
+{
+  "name": "StudyHub",
+  "description": "Structured online courses with clear weekly lessons and dedicated instructors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

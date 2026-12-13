@@ -1,0 +1,392 @@
+/* StudyHub 3D, Cinematic Motion, Particle & Card Depth Enhancements (Additive Only) */
+
+/* Top Scroll Progress Indicator */
+.sh3d-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: transparent;
+}
+
+.sh3d-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), #d97706, #3f968d);
+  box-shadow: 0 0 10px rgba(47, 111, 104, 0.45);
+}
+
+/* Route Transition Slim Indicator */
+.sh3d-route-bar {
+  position: fixed;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 79;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent), #d97706, transparent);
+  transform-origin: left center;
+  animation: sh3dRouteSweep 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sh3dRouteSweep {
+  0% {
+    opacity: 0.95;
+    transform: scaleX(0.08);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Subtle Interactive Particle Constellation Layer behind page content */
+.sh3d-constellation-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+body.dark-theme .sh3d-constellation-canvas {
+  opacity: 0.45;
+}
+
+/* Subtle Cursor-Following Radial Spotlight */
+.sh3d-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(47, 111, 104, 0.12) 0%,
+    rgba(217, 119, 6, 0.05) 38%,
+    rgba(47, 111, 104, 0) 72%
+  );
+  will-change: transform, opacity;
+  transition: opacity 250ms ease;
+}
+
+body.dark-theme .sh3d-cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(63, 150, 141, 0.18) 0%,
+    rgba(217, 119, 6, 0.07) 40%,
+    rgba(17, 24, 39, 0) 72%
+  );
+}
+
+/* Stacking contexts: header (48) > subbar (42) > FAB (35) > main/footer (2) > glow (1) > particles (0) */
+.studyhub-header {
+  position: relative;
+  z-index: 48;
+}
+
+.edtech-subbar {
+  position: relative;
+  z-index: 42;
+}
+
+main,
+.studyhub-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero 3D Backdrop Container (Zero layout impact on .hero) */
+.hero.sh3d-hero-enhanced {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero.sh3d-hero-enhanced > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.sh3d-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sh3d-hero-canvas-slot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  min-width: 340px;
+  pointer-events: none;
+}
+
+.sh3d-hero-aurora {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 35%, rgba(47, 111, 104, 0.16), transparent 46%),
+    radial-gradient(circle at 60% 72%, rgba(217, 119, 6, 0.11), transparent 42%);
+  animation: sh3dAuroraDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes sh3dAuroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-24px, 12px, 0) scale(1.06);
+  }
+}
+
+/* Fallback 2D Geometric Accents when WebGL unavailable or reduced motion */
+.sh3d-hero-fallback-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sh3d-fallback-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(47, 111, 104, 0.28);
+}
+
+/* 3D Tilt & Cursor-Spotlight Card Wrapper (preserves inner card size & layout) */
+.sh3d-tilt-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease;
+  will-change: transform;
+}
+
+.sh3d-tilt-shell > .card,
+.sh3d-tilt-shell > .course-card {
+  width: 100%;
+  height: 100%;
+}
+
+.sh3d-tilt-shell::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 6px;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(47, 111, 104, 0),
+    rgba(47, 111, 104, 0.48),
+    rgba(217, 119, 6, 0.38),
+    rgba(47, 111, 104, 0)
+  );
+  background-size: 220% 220%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.sh3d-tilt-shell:hover::before {
+  opacity: 1;
+  animation: sh3dBorderSweep 2.4s linear infinite;
+}
+
+@keyframes sh3dBorderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.sh3d-tilt-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    240px circle at var(--sh3d-mx, 50%) var(--sh3d-my, 50%),
+    rgba(47, 111, 104, 0.13),
+    rgba(217, 119, 6, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+.sh3d-tilt-shell:hover .sh3d-tilt-spotlight {
+  opacity: 1;
+}
+
+.sh3d-tilt-shell:hover {
+  box-shadow: 0 16px 32px -14px rgba(22, 38, 59, 0.22);
+}
+
+body.dark-theme .sh3d-tilt-shell:hover {
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+}
+
+/* Light-sweep sheen on primary buttons */
+.btn-primary.sh3d-sheen,
+.sh3d-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary.sh3d-sheen::after,
+.sh3d-sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary.sh3d-sheen:hover::after,
+.sh3d-sheen:hover::after {
+  left: 140%;
+}
+
+/* 3D Flip Card Utility for Study Flashcard / Quick Syllabus Peek */
+.sh3d-flip-scene {
+  perspective: 1100px;
+}
+
+.sh3d-flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sh3d-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.sh3d-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sh3d-flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Interactive 3D Lab Viewport (No backdrop-filter over WebGL canvas) */
+.sh3d-lab-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--hero-bg) 82%, var(--surface)) 0%,
+    var(--page-bg) 100%
+  );
+}
+
+.sh3d-lab-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  /* Solid translucent background without backdrop-filter to keep WebGL at 60fps */
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--heading);
+}
+
+body.dark-theme .sh3d-lab-hud {
+  background: rgba(31, 41, 55, 0.92);
+}
+
+/* Split-Text & Blur Reveal Helper */
+.sh3d-word-span {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Hide cursor glow on touch devices & reduced motion */
+@media (pointer: coarse) {
+  .sh3d-cursor-glow {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sh3d-hero-canvas-slot {
+    width: 100%;
+    min-width: 0;
+    opacity: 0.42;
+  }
+  .sh3d-lab-stage {
+    height: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh3d-cursor-glow,
+  .sh3d-route-bar,
+  .sh3d-constellation-canvas {
+    display: none !important;
+  }
+  .sh3d-hero-aurora,
+  .sh3d-tilt-shell::before {
+    animation: none !important;
+  }
+  .sh3d-tilt-shell {
+    transform: none !important;
+  }
+}
